@@ -478,6 +478,9 @@
         let allTasksData = []; 
         let lastRenderedContracts = [];
         let filterMonth = '';
+        let currentChecklistContractId = null;
+let checklistLoadToken = 0;
+        
 
         let currentUserId = null;
         let currentUserName = "Usuário";
@@ -486,10 +489,18 @@
         const allUnits = ['CHB', 'CHPB', 'CSPD', 'CSSFA', 'CSSFE', 'CSSI', 'HAC', 'HCM', 'HEM', 'HIJPII', 'HJXXIII', 'HMAL', 'HRAD', 'HRBJA', 'HRJP', 'IRS', 'MOV', 'HJK'].sort();
         
         // --- Lógica de Renovação e Aditivos ---
-        const renovacaoItems = [
-            "Ofício", "Memorando-circular", "Resposta da Empresa", "Resposta das Unidades",
-            "Memória de Cálculo", "Pesquisa de Preço", "Ausência de ETP", "Check List", "Justificativa"
-        ];
+      const renovacaoItems = [
+    "Ofício",
+    "Memorando-circular",
+    "Resposta da Empresa",
+    "Resposta das Unidades",
+    "Memória de Cálculo",
+    "Pesquisa de Preço",
+    "Ausência de ETP",
+    "Check List",
+    "Justificativa",
+    "Anexo DCO"
+];
         
         // UTILITÁRIOS
         function createLocalDate(dateString) {
@@ -939,104 +950,271 @@
             }
 
             // --- LÓGICA DE RENOVAÇÃO & CHECKLIST ---
-           async function loadChecklist(contractId) {
-                const container = document.getElementById("renovacao-checklist");
-                container.innerHTML = '<div class="text-gray-400 text-sm">Carregando checklist...</div>';
+        async function loadChecklist(contractId) {
+    const container = document.getElementById("renovacao-checklist");
 
-                try {
-                    const contractDoc = await db.collection(`${PUBLIC_COLLECTION_PATH}/contracts`).doc(contractId).get();
-                    const participatingUnits = contractDoc.data().participatingUnits || [];
-                    
-                    const progDoc = await db.collection(`${PUBLIC_COLLECTION_PATH}/contracts/${contractId}/renovacao`).doc("progresso").get();
-                    const saved = progDoc.exists ? progDoc.data() : {};
-                    const unitResponses = saved.respostasUnidades || {};
+    currentChecklistContractId = contractId;
+    const requestToken = ++checklistLoadToken;
 
-                    document.getElementById("renovacao-numero").value = saved.numeroAditivo || "";
+    container.innerHTML = '<div class="text-gray-400 text-sm">Carregando checklist...</div>';
 
-                    container.innerHTML = "";
-                    renovacaoItems.forEach(item => {
-                        const id = item.toLowerCase().replace(/\s+/g, "_");
-                        if (item === "Resposta das Unidades") {
-                            const unitSection = document.createElement('div');
-                            unitSection.className = "mt-4 mb-4 p-3 bg-gray-50 border rounded-lg";
-                            unitSection.innerHTML = `<h5 class="text-xs font-bold text-gray-500 uppercase mb-2">Unidades que já responderam (${participatingUnits.length})</h5>`;
-                            
-                            const unitsGrid = document.createElement('div');
-                            unitsGrid.className = "flex flex-wrap gap-1";
-                            
-                            participatingUnits.forEach(unit => {
-                                const isChecked = unitResponses[unit] === true;
-                                const uBtn = document.createElement('button');
-                                uBtn.type = "button";
-                                uBtn.className = `unit-button ${isChecked ? 'selected' : ''}`;
-                                uBtn.style.fontSize = "10px";
-                                uBtn.textContent = unit;
-                                uBtn.onclick = async () => {
-                                    uBtn.style.opacity = "0.5";
-                                    await saveUnitProgress(contractId, unit, !isChecked);
-                                };
-                                unitsGrid.appendChild(uBtn);
-                            });
-                            
-                            unitSection.appendChild(unitsGrid);
-                            container.appendChild(unitSection);
-                        } else {
-                            const checked = saved[id] === true;
-                            const div = document.createElement('div');
-                            div.className = `checklist-item ${checked ? 'checked' : ''}`;
-                            div.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""}> <span class="text-sm select-none">${item}</span>`;
-                            div.onclick = () => saveChecklistItem(contractId, id, !checked, div);
-                            container.appendChild(div);
+    try {
+        const contractDoc = await db
+            .collection(`${PUBLIC_COLLECTION_PATH}/contracts`)
+            .doc(contractId)
+            .get();
+
+        // Ignora a resposta se o usuário já abriu outro processo
+        if (
+            currentChecklistContractId !== contractId ||
+            requestToken !== checklistLoadToken
+        ) {
+            return;
+        }
+
+        if (!contractDoc.exists) {
+            container.innerHTML = `
+                <div class="text-red-500 text-sm">
+                    Contrato não encontrado.
+                </div>
+            `;
+            return;
+        }
+
+        const participatingUnits =
+            contractDoc.data().participatingUnits || [];
+
+        const progDoc = await db
+            .collection(`${PUBLIC_COLLECTION_PATH}/contracts/${contractId}/renovacao`)
+            .doc("progresso")
+            .get();
+
+        // Faz a mesma validação após a segunda consulta assíncrona
+        if (
+            currentChecklistContractId !== contractId ||
+            requestToken !== checklistLoadToken
+        ) {
+            return;
+        }
+
+        const saved = progDoc.exists ? progDoc.data() : {};
+        const unitResponses = saved.respostasUnidades || {};
+
+        document.getElementById("renovacao-numero").value =
+            saved.numeroAditivo || "";
+
+        container.innerHTML = "";
+
+        renovacaoItems.forEach(item => {
+            const id = item.toLowerCase().replace(/\s+/g, "_");
+
+            if (item === "Resposta das Unidades") {
+                const unitSection = document.createElement("div");
+
+                unitSection.className =
+                    "mt-4 mb-4 p-3 bg-gray-50 border rounded-lg";
+
+                unitSection.innerHTML = `
+                    <h5 class="text-xs font-bold text-gray-500 uppercase mb-2">
+                        Unidades que já responderam (${participatingUnits.length})
+                    </h5>
+                `;
+
+                const unitsGrid = document.createElement("div");
+                unitsGrid.className = "flex flex-wrap gap-1";
+
+                participatingUnits.forEach(unit => {
+                    const isChecked = unitResponses[unit] === true;
+
+                    const uBtn = document.createElement("button");
+                    uBtn.type = "button";
+                    uBtn.className =
+                        `unit-button ${isChecked ? "selected" : ""}`;
+                    uBtn.style.fontSize = "10px";
+                    uBtn.textContent = unit;
+
+                    uBtn.onclick = async () => {
+                        // Evita gravar no processo anterior caso o modal tenha mudado
+                        if (currentChecklistContractId !== contractId) {
+                            return;
                         }
-                    });
-                    document.getElementById("renovacao-status-box").classList.toggle("hidden", Object.keys(saved).length === 0);
-                } catch (e) { console.error("Erro checklist", e); }
-            }
 
-            async function saveChecklistItem(contractId, itemId, isChecked, divElement) {
-                try {
-                    const ref = db.collection(`${PUBLIC_COLLECTION_PATH}/contracts/${contractId}/renovacao`).doc("progresso");
-                    await ref.set({
-                        [itemId]: isChecked,
-                        updatedAt: new Date().toISOString(),
-                        updatedBy: currentUserName
-                    }, { merge: true });
+                        uBtn.style.opacity = "0.5";
 
-                    document.getElementById("renovacao-status-box").classList.remove("hidden");
-                    loadChecklist(contractId);
-                } catch (e) {
-                    console.error("Erro ao salvar item do checklist", e);
-                    alert("Erro ao salvar item do checklist: " + e.message);
-                }
-            }
+               async function saveUnitProgress(contractId, unit, isChecked) {
+    try {
+        const ref = db
+            .collection(`${PUBLIC_COLLECTION_PATH}/contracts/${contractId}/renovacao`)
+            .doc("progresso");
 
-            async function saveUnitProgress(contractId, unit, isChecked) {
-                try {
-                    const ref = db.collection(`${PUBLIC_COLLECTION_PATH}/contracts/${contractId}/renovacao`).doc("progresso");
-                    await ref.set({
-                        respostasUnidades: {
-                            [unit]: isChecked
-                        },
-                        updatedAt: new Date().toISOString(),
-                        updatedBy: currentUserName
-                    }, { merge: true });
-                    document.getElementById("renovacao-status-box").classList.remove("hidden");
-                    loadChecklist(contractId);
-                } catch (e) {
-                    console.error("Erro ao salvar resposta da unidade", e);
-                    alert("Erro ao salvar resposta da unidade: " + e.message);
-                }
+        await ref.set({
+            respostasUnidades: {
+                [unit]: isChecked
+            },
+            updatedAt: new Date().toISOString(),
+            updatedBy: currentUserName
+        }, { merge: true });
+
+        // Não atualiza a tela se o usuário já abriu outro processo
+        if (currentChecklistContractId !== contractId) {
+            return;
+        }
+
+        document
+            .getElementById("renovacao-status-box")
+            .classList.remove("hidden");
+
+        loadChecklist(contractId);
+    } catch (e) {
+        console.error("Erro ao salvar resposta da unidade", e);
+        alert("Erro ao salvar resposta da unidade: " + e.message);
+    }
+}
+
+                unitSection.appendChild(unitsGrid);
+                container.appendChild(unitSection);
+            } else {
+                const checked = saved[id] === true;
+
+                const div = document.createElement("div");
+                div.className =
+                    `checklist-item ${checked ? "checked" : ""}`;
+
+                div.innerHTML = `
+                    <input type="checkbox" ${checked ? "checked" : ""}>
+                    <span class="text-sm select-none">${item}</span>
+                `;
+
+                div.onclick = event => {
+                    // Evita alterar o processo anterior
+                    if (currentChecklistContractId !== contractId) {
+                        return;
+                    }
+
+                    // Evita dupla alteração quando o clique ocorre diretamente
+                    // sobre o checkbox
+                    if (event.target.tagName === "INPUT") {
+                        return;
+                    }
+
+                async function saveChecklistItem(contractId, itemId, isChecked, divElement) {
+    try {
+        const ref = db
+            .collection(`${PUBLIC_COLLECTION_PATH}/contracts/${contractId}/renovacao`)
+            .doc("progresso");
+
+        await ref.set({
+            [itemId]: isChecked,
+            updatedAt: new Date().toISOString(),
+            updatedBy: currentUserName
+        }, { merge: true });
+
+        // Não atualiza a tela se o usuário já abriu outro processo
+        if (currentChecklistContractId !== contractId) {
+            return;
+        }
+
+        document
+            .getElementById("renovacao-status-box")
+            .classList.remove("hidden");
+
+        loadChecklist(contractId);
+    } catch (e) {
+        console.error("Erro ao salvar item do checklist", e);
+        alert("Erro ao salvar item do checklist: " + e.message);
+    }
+}
+
+                const checkbox = div.querySelector("input");
+
+                checkbox.onchange = () => {
+                    if (currentChecklistContractId !== contractId) {
+                        return;
+                    }
+
+                    saveChecklistItem(
+                        contractId,
+                        id,
+                        checkbox.checked,
+                        div
+                    );
+                };
+
+                container.appendChild(div);
             }
+        });
+
+        document
+            .getElementById("renovacao-status-box")
+            .classList.toggle(
+                "hidden",
+                Object.keys(saved).length === 0
+            );
+    } catch (e) {
+        console.error("Erro checklist", e);
+
+        if (
+            currentChecklistContractId === contractId &&
+            requestToken === checklistLoadToken
+        ) {
+            container.innerHTML = `
+                <div class="text-red-500 text-sm">
+                    Erro ao carregar o checklist.
+                </div>
+            `;
+        }
+    }
+}
 
             // MODAL ADITIVO HANDLERS
-            window.openAddendumModal = (id) => {
-                document.getElementById('addendum-form').reset();
-                document.getElementById('addendum-contract-id').value = id;
-                document.getElementById('apostilamento-options').classList.add('hidden');
-                document.getElementById('aditivo-options').classList.add('hidden');
-                document.getElementById('btn-save-generic').classList.remove('hidden');
-                showModal('addendum-modal');
-            };
+         window.openAddendumModal = (id) => {
+    // Invalida qualquer carregamento anterior do checklist
+    currentChecklistContractId = null;
+    checklistLoadToken++;
+
+    document.getElementById("addendum-form").reset();
+    document.getElementById("addendum-contract-id").value = id;
+
+    // Limpa as seções principais
+    document
+        .getElementById("apostilamento-options")
+        .classList.add("hidden");
+
+    document
+        .getElementById("aditivo-options")
+        .classList.add("hidden");
+
+    // Limpa as subseções internas do aditivo
+    document
+        .getElementById("aditivo-renovacao-section")
+        .classList.add("hidden");
+
+    document
+        .getElementById("aditivo-acrescimo-section")
+        .classList.add("hidden");
+
+    document
+        .getElementById("aditivo-renovacao-full")
+        .classList.add("hidden");
+
+    document
+        .getElementById("renovacao-status-box")
+        .classList.add("hidden");
+
+    document.getElementById("renovacao-numero").value = "";
+
+    document.getElementById("renovacao-checklist").innerHTML = `
+        <div class="text-gray-400 text-sm">
+            Selecione o tipo "Renovação" para carregar o checklist.
+        </div>
+    `;
+
+    document
+        .getElementById("btn-save-generic")
+        .classList.remove("hidden");
+
+    showModal("addendum-modal");
+};
 
             document.getElementById('addendum-type').onchange = (e) => {
                 document.getElementById('apostilamento-options').classList.add('hidden');
@@ -1059,12 +1237,22 @@
                 document.getElementById('aditivo-renovacao-full').classList.add('hidden');
                 document.getElementById('btn-save-generic').classList.remove('hidden');
 
-                if (val === 'Renovacao') {
-                    document.getElementById('aditivo-renovacao-full').classList.remove('hidden');
-                    document.getElementById('btn-save-generic').classList.add('hidden');
-                    const contractId = document.getElementById('addendum-contract-id').value;
-                    loadChecklist(contractId);
-                }
+              if (val === "Renovacao") {
+    document
+        .getElementById("aditivo-renovacao-full")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("btn-save-generic")
+        .classList.add("hidden");
+
+    const contractId =
+        document.getElementById("addendum-contract-id").value;
+
+    if (contractId) {
+        loadChecklist(contractId);
+    }
+}
                 else if (val === 'Acrescimo') document.getElementById('aditivo-acrescimo-section').classList.remove('hidden');
                 else if (val === 'Supressao') document.getElementById('aditivo-renovacao-section').classList.remove('hidden');
             };
