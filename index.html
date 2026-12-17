@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GestÃ£o de Contratos</title>
+    <title>Gestão de Contratos</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -44,8 +44,8 @@
         <!-- LOGIN PAGE -->
         <div id="login-page" class="w-full max-w-md p-8 bg-white rounded-lg shadow-lg mx-auto">
             <div class="text-center mb-8">
-                <h1 class="text-3xl font-bold text-gray-800">GestÃ£o de Contratos</h1>
-                <p class="text-gray-500">FaÃ§a login para acessar o sistema</p>
+                <h1 class="text-3xl font-bold text-gray-800">Gestão de Contratos</h1>
+                <p class="text-gray-500">Faça login para acessar o sistema</p>
             </div>
             <form id="login-form" class="space-y-6">
                 <div>
@@ -59,7 +59,7 @@
                 <button type="submit" class="w-full py-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700">Entrar</button>
             </form>
             <div class="mt-4 text-center">
-                <a href="#" id="show-register-link" class="text-sm text-blue-600 hover:text-blue-500">NÃ£o tem uma conta? Registre-se</a>
+                <a href="#" id="show-register-link" class="text-sm text-blue-600 hover:text-blue-500">Não tem uma conta? Registre-se</a>
             </div>
         </div>
 
@@ -71,7 +71,7 @@
                 <input type="password" id="reg-password" placeholder="Senha" required class="block w-full px-3 py-2 border rounded-md">
                 <button type="submit" class="w-full py-2 px-4 bg-green-600 text-white rounded-md hover:bg-green-700">Registrar</button>
             </form>
-            <div class="mt-4 text-center"><a href="#" id="show-login-link" class="text-sm text-blue-600">JÃ¡ tem conta? Login</a></div>
+            <div class="mt-4 text-center"><a href="#" id="show-login-link" class="text-sm text-blue-600">Já tem conta? Login</a></div>
         </div>
 
         <!-- MAIN PAGE -->
@@ -80,7 +80,7 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
                     <div class="flex items-center">
                     <i class="fas fa-file-contract text-white text-2xl mr-3"></i>
-                    <h1 class="text-xl font-bold hidden md:block">GestÃ£o de Contratos</h1>
+                    <h1 class="text-xl font-bold hidden md:block">Gestão de Contratos</h1>
                     </div>
 
                     <div class="flex items-center space-x-6">
@@ -98,12 +98,12 @@
                     <div class="h-8 w-px bg-purple-400 mx-2"></div>
 
                     <div class="flex items-center space-x-3">
-                    <button id="notification-btn" class="relative text-white hover:text-purple-200 transition" title="NotificaÃ§Ãµes">
+                    <button id="notification-btn" class="relative text-white hover:text-purple-200 transition" title="Notificações">
                     <i class="fas fa-bell text-xl"></i>
                     <span id="notification-badge" class="hidden absolute -top-1 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#8B5CF6]">0</span>
                     </button>
-                    <!-- BADGE SOMENTE LEITURA: visÃ­vel apenas para usuÃ¡rios nÃ£o autorizados -->
-                    <span id="readonly-badge" class="hidden text-[10px] font-bold bg-yellow-300 text-yellow-900 border border-yellow-500 px-2 py-0.5 rounded-full whitespace-nowrap">ðŸ”’ Somente Leitura</span>
+                    <!-- BADGE SOMENTE LEITURA: visível apenas para usuários não autorizados -->
+                    <span id="readonly-badge" class="hidden text-[10px] font-bold bg-yellow-300 text-yellow-900 border border-yellow-500 px-2 py-0.5 rounded-full whitespace-nowrap">🔒 Somente Leitura</span>
                     <span id="user-id-display" class="text-sm font-semibold text-purple-100 hidden lg:inline"></span>
                     <button id="logout-button" class="text-white hover:text-red-200 transition" title="Sair"><i class="fas fa-sign-out-alt text-lg"></i></button>
                     </div>
@@ -132,7 +132,7 @@
                     <button id="toggle-accordions-btn" onclick="toggleAllAccordions()" class="h-10 px-4 bg-gray-700 text-white rounded hover:bg-gray-800 font-medium shadow-sm" title="Abrir/Fechar todos">
                     <i class="fas fa-folder-open mr-2"></i> Abrir todos
                     </button>
-                    <button onclick="copyContractNumbers()" class="h-10 px-4 bg-purple-600 text-white rounded hover:bg-purple-700 font-medium shadow-sm" title="Copiar nÃºmeros de contrato">
+                    <button onclick="copyContractNumbers()" class="h-10 px-4 bg-purple-600 text-white rounded hover:bg-purple-700 font-medium shadow-sm" title="Copiar números de contrato">
                     <i class="fas fa-copy mr-2"></i> Copiar contratos
                     </button>
                     </div>
@@ -143,7 +143,7 @@
                     </div>
                     <select id="month-filter" class="w-full md:w-auto px-3 py-2 border rounded-md shadow-sm focus:ring-blue-500 text-sm bg-white">
                     <option value="">Todos os meses</option>
-                    <option value="01">Janeiro</option><option value="02">Fevereiro</option><option value="03">MarÃ§o</option>
+                    <option value="01">Janeiro</option><option value="02">Fevereiro</option><option value="03">Março</option>
                     <option value="04">Abril</option><option value="05">Maio</option><option value="06">Junho</option>
                     <option value="07">Julho</option><option value="08">Agosto</option><option value="09">Setembro</option>
                     <option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
@@ -199,7 +199,7 @@
                     <input type="text" id="task-sei" class="w-full border p-2 rounded bg-gray-50" placeholder="Ex: 0000.0000.0000/2026-00">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-gray-500 uppercase">DescriÃ§Ã£o da Tarefa</label>
+                    <label class="block text-xs font-bold text-gray-500 uppercase">Descrição da Tarefa</label>
                     <textarea id="task-desc" required rows="3" class="w-full border p-2 rounded bg-gray-50" placeholder="O que precisa ser feito?"></textarea>
                 </div>
                 <div>
@@ -222,11 +222,11 @@
                 <input type="hidden" id="contract-id-hidden">
                 <input type="hidden" id="contract-status-hidden" value="active">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div><label class="block text-xs font-bold text-gray-500 uppercase">NÂº Processo SEI</label><input type="text" id="sei-number" required class="w-full border p-2 rounded bg-gray-50"></div>
-                    <div><label class="block text-xs font-bold text-gray-500 uppercase">NÂº Contrato</label><input type="text" id="contract-number" required class="w-full border p-2 rounded bg-gray-50"></div>
+                    <div><label class="block text-xs font-bold text-gray-500 uppercase">Nº Processo SEI</label><input type="text" id="sei-number" required class="w-full border p-2 rounded bg-gray-50"></div>
+                    <div><label class="block text-xs font-bold text-gray-500 uppercase">Nº Contrato</label><input type="text" id="contract-number" required class="w-full border p-2 rounded bg-gray-50"></div>
                     <div class="md:col-span-2"><label class="block text-xs font-bold text-gray-500 uppercase">Empresa</label><input type="text" id="company-name" required class="w-full border p-2 rounded bg-gray-50"></div>
                     <div class="md:col-span-2"><label class="block text-xs font-bold text-gray-500 uppercase">Objeto</label><textarea id="contract-object" rows="2" required class="w-full border p-2 rounded bg-gray-50"></textarea></div>
-                    <div><label class="block text-xs font-bold text-gray-500 uppercase">InÃ­cio</label><input type="date" id="initial-process-date" required class="w-full border p-2 rounded bg-gray-50"></div>
+                    <div><label class="block text-xs font-bold text-gray-500 uppercase">Início</label><input type="date" id="initial-process-date" required class="w-full border p-2 rounded bg-gray-50"></div>
                     <div>
                     <label class="block text-xs font-bold text-gray-500 uppercase">Lei</label>
                     <select id="law-type" class="w-full border p-2 rounded bg-gray-50">
@@ -234,8 +234,8 @@
                     <option value="8666">Lei 8.666/93</option>
                     </select>
                     </div>
-                    <div><label class="block text-xs font-bold text-gray-500 uppercase">VigÃªncia (Fim)</label><input type="date" id="current-validity-date" required class="w-full border p-2 rounded bg-gray-50"></div>
-                    <div><label class="block text-xs font-bold text-gray-500 uppercase">RenovaÃ§Ã£o (NÂº)</label><input type="number" id="renewal-number" class="w-full border p-2 rounded bg-gray-50"></div>
+                    <div><label class="block text-xs font-bold text-gray-500 uppercase">Vigência (Fim)</label><input type="date" id="current-validity-date" required class="w-full border p-2 rounded bg-gray-50"></div>
+                    <div><label class="block text-xs font-bold text-gray-500 uppercase">Renovação (Nº)</label><input type="number" id="renewal-number" class="w-full border p-2 rounded bg-gray-50"></div>
                     <div><label class="block text-xs font-bold text-gray-500 uppercase">Valor (R$)</label><input type="text" id="contract-value" class="w-full border p-2 rounded bg-gray-50"></div>
                 </div>
                 <div>
@@ -243,7 +243,7 @@
                     <div id="units-checkbox-container" class="flex flex-wrap bg-gray-50 p-2 border rounded gap-1"></div>
                     <input type="hidden" id="contract-selected-units" value="[]">
                 </div>
-                <div><label class="block text-xs font-bold text-gray-500 uppercase">ObservaÃ§Ãµes</label><textarea id="contract-observations" rows="3" class="w-full border p-2 rounded bg-gray-50"></textarea></div>
+                <div><label class="block text-xs font-bold text-gray-500 uppercase">Observações</label><textarea id="contract-observations" rows="3" class="w-full border p-2 rounded bg-gray-50"></textarea></div>
                 <div class="flex justify-end pt-4 border-t gap-3">
                     <button type="button" onclick="closeModal('contract-form-modal')" class="px-4 py-2 border rounded hover:bg-gray-100">Cancelar</button>
                     <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Salvar</button>
@@ -269,7 +269,7 @@
                 <div id="apostilamento-options" class="hidden space-y-4 border-t pt-4">
                     <h4 class="font-bold">Dados do Apostilamento</h4>
                     <div class="grid grid-cols-2 gap-4">
-                    <input type="text" id="apostilamento-number" placeholder="NÃºmero" class="border p-2 rounded">
+                    <input type="text" id="apostilamento-number" placeholder="Número" class="border p-2 rounded">
                     <input type="date" id="apostilamento-date" class="border p-2 rounded">
                     </div>
                     <select id="apostilamento-sub-type" class="w-full border p-2 rounded">
@@ -283,20 +283,20 @@
                     <input type="text" id="apostilamento-novo-valor" placeholder="Novo Valor Global (R$)" class="w-full border p-2 rounded mt-2">
                     </div>
                     <div id="apostilamento-outros-section" class="hidden border border-gray-200 p-3 rounded bg-gray-50 mt-2">
-                    <textarea id="apostilamento-others-notes" placeholder="DescriÃ§Ã£o" class="w-full border p-2 rounded"></textarea>
+                    <textarea id="apostilamento-others-notes" placeholder="Descrição" class="w-full border p-2 rounded"></textarea>
                     </div>
                 </div>
                 <div id="aditivo-options" class="hidden space-y-4 border-t pt-4">
                     <h4 class="font-bold">Dados do Aditivo</h4>
                     <div class="grid grid-cols-2 gap-4">
-                    <input type="text" id="aditivo-number" placeholder="NÃºmero Aditivo" class="border p-2 rounded">
+                    <input type="text" id="aditivo-number" placeholder="Número Aditivo" class="border p-2 rounded">
                     <input type="date" id="aditivo-date" class="border p-2 rounded">
                     </div>
                     <select id="aditivo-sub-type" class="w-full border p-2 rounded">
                     <option value="">Tipo...</option>
-                    <option value="Renovacao">RenovaÃ§Ã£o</option>
-                    <option value="Acrescimo">AcrÃ©scimo</option>
-                    <option value="Supressao">SupressÃ£o</option>
+                    <option value="Renovacao">Renovação</option>
+                    <option value="Acrescimo">Acréscimo</option>
+                    <option value="Supressao">Supressão</option>
                     </select>
                     <div id="aditivo-renovacao-section" class="hidden border border-gray-200 p-3 rounded bg-gray-50 mt-2">
                     <div class="grid grid-cols-2 gap-2">
@@ -310,17 +310,17 @@
                     <textarea id="acrescimo-detalhes" placeholder="Detalhes" class="w-full border p-2 rounded mt-2"></textarea>
                     </div>
                     <div id="aditivo-renovacao-full" class="hidden border border-blue-300 bg-blue-50 p-4 rounded mt-2">
-                    <h4 class="font-bold text-blue-800 mb-2">RenovaÃ§Ã£o de Contrato</h4>
-                    <div id="renovacao-status-box" class="bg-green-100 text-green-800 px-3 py-2 rounded text-sm font-bold mb-3 hidden border border-green-300 text-center">RENOVAÃ‡ÃƒO INICIADA</div>
-                    <label class="block text-xs font-bold mb-1 uppercase text-gray-600">NÃºmero do Processo/Aditivo</label>
+                    <h4 class="font-bold text-blue-800 mb-2">Renovação de Contrato</h4>
+                    <div id="renovacao-status-box" class="bg-green-100 text-green-800 px-3 py-2 rounded text-sm font-bold mb-3 hidden border border-green-300 text-center">RENOVAÇÃO INICIADA</div>
+                    <label class="block text-xs font-bold mb-1 uppercase text-gray-600">Número do Processo/Aditivo</label>
                     <input type="text" id="renovacao-numero" placeholder="Ex: Aditivo 03/2026" class="border p-2 rounded w-full mb-3 focus:ring-2 focus:ring-blue-500">
-                    <h5 class="font-semibold mb-2 text-sm text-gray-700">Checklist de Requisitos (ObrigatÃ³rio)</h5>
+                    <h5 class="font-semibold mb-2 text-sm text-gray-700">Checklist de Requisitos (Obrigatório)</h5>
                     <div id="renovacao-checklist" class="space-y-1 mb-4"></div>
                     <button id="btn-salvar-progresso" type="button" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 rounded shadow transition mb-2">
                     <i class="fas fa-save mr-2"></i> Salvar Progresso
                     </button>
                     <button id="renovacao-efetivar" type="button" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded shadow transition transform hover:scale-[1.01]">
-                    <i class="fas fa-check-circle mr-2"></i> Efetivar RenovaÃ§Ã£o
+                    <i class="fas fa-check-circle mr-2"></i> Efetivar Renovação
                     </button>
                     </div>
                 </div>
@@ -335,7 +335,7 @@
     <div id="terminate-modal" class="modal">
         <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6">
             <h3 class="text-lg font-bold text-gray-900 mb-4">Encerrar Contrato</h3>
-            <p class="text-sm text-gray-500 mb-4">Tem certeza? O contrato serÃ¡ movido para "Encerrados".</p>
+            <p class="text-sm text-gray-500 mb-4">Tem certeza? O contrato será movido para "Encerrados".</p>
             <input type="hidden" id="terminate-contract-id">
             <div class="space-y-3">
                 <input type="date" id="termination-date" class="w-full border p-2 rounded" required>
@@ -351,14 +351,14 @@
     <div id="history-modal" class="modal">
         <div class="bg-white rounded-lg shadow-xl w-full max-w-3xl p-6 m-4 max-h-[90vh] overflow-y-auto relative">
             <button onclick="closeModal('history-modal')" class="absolute top-4 right-4 text-gray-400"><i class="fas fa-times"></i></button>
-            <h2 class="text-2xl font-bold mb-4">HistÃ³rico</h2>
+            <h2 class="text-2xl font-bold mb-4">Histórico</h2>
             <div id="history-content" class="space-y-4"></div>
         </div>
     </div>
 
     <script>
         // ====
-        // CONFIGURAÃ‡ÃƒO FIREBASE
+        // CONFIGURAÇÃO FIREBASE
         // ====
         const firebaseConfig = {
             apiKey: "AIzaSyDTxRQdMy4QugmySVeSErf5Kqihn_4OhWw",
@@ -384,37 +384,48 @@
         let currentChecklistContractId = null;
         let checklistLoadToken = 0;
         let currentUserId = null;
-        let currentUserName = "UsuÃ¡rio";
+        let currentUserName = "Usuário";
         let currentFilter = 'all';
         let searchTerm = '';
 
         // ----
-        // CONTROLE DE AUTORIZAÃ‡ÃƒO
-        // isAuthorized = true  â†’ usuÃ¡rio pode ler E editar
-        // isAuthorized = false â†’ usuÃ¡rio pode apenas visualizar
+        // CONTROLE DE AUTORIZAÇÃO
+        // isAuthorized = true  → usuário pode ler E editar
+        // isAuthorized = false → usuário pode apenas visualizar
         // ----
         let isAuthorized = false;
 
         const allUnits = ['CHB','CHPB','CSPD','CSSFA','CSSFE','CSSI','HAC','HCM','HEM','HIJPII','HJXXIII','HMAL','HRAD','HRBJA','HRJP','IRS','MOV','HJK'].sort();
 
         const renovacaoItems = [
-            "OfÃ­cio","Memorando-circular","Resposta da Empresa","Resposta das Unidades",
-            "MemÃ³ria de CÃ¡lculo","Pesquisa de PreÃ§o","AusÃªncia de ETP","Check List",
+            "Ofício","Memorando-circular","Resposta da Empresa","Resposta das Unidades",
+            "Memória de Cálculo","Pesquisa de Preço","Ausência de ETP","Check List",
             "Justificativa","Anexo DCO"
         ];
 
         // ====
-        // UTILITÃRIOS
+        // UTILITÁRIOS
         // ====
         function createLocalDate(dateString) {
-            if (!dateString) return new Date();
-            const parts = dateString.split('-');
-            return new Date(parts[0], parts[1]-1, parts[2]);
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString || '')) return new Date(NaN);
+            const [year, month, day] = dateString.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : new Date(NaN);
         }
         function formatCurrency(value) {
             if (!value) return 'R$ 0,00';
             let v = value.toString().replace('R$','').replace(/\./g,'').replace(',','.').trim();
-            return parseFloat(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            const amount = Number(v);
+            return Number.isFinite(amount) ? amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Valor inválido';
+        }
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        }
+        function daysUntil(dateString) {
+            const date = createLocalDate(dateString);
+            if (!Number.isFinite(date.getTime())) return NaN;
+            const now = new Date();
+            return Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
         }
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
         function showModal(id) { document.getElementById(id).style.display = 'flex'; }
@@ -422,31 +433,32 @@
 
         function requireAuth() {
             if (!isAuthorized) {
-                alert('â›” Acesso restrito.\n\nApenas usuÃ¡rios autorizados podem realizar esta aÃ§Ã£o.\nSolicite acesso ao administrador do sistema.');
+                alert('⛔ Acesso restrito.\n\nApenas usuários autorizados podem realizar esta ação.\nSolicite acesso ao administrador do sistema.');
                 return false;
             }
             return true;
         }
 
         // ====
-        // EXPORTAÃ‡ÃƒO EXCEL
+        // EXPORTAÇÃO EXCEL
         // ====
         document.getElementById('export-excel-button').addEventListener('click', () => {
             if (!allContractsData || allContractsData.length === 0) { alert("Sem dados."); return; }
             const today = new Date(); today.setHours(0,0,0,0);
             const data = allContractsData.map(c => {
-                const days = Math.ceil((createLocalDate(c.currentValidityDate) - today) / 86400000);
+                const days = daysUntil(c.currentValidityDate);
                 let status = 'Vigente';
-                if (days < 0) status = 'Vencido';
-                else if (days <= 60) status = 'CrÃ­tico';
+                if (!Number.isFinite(days)) status = 'Sem data';
+                else if (days < 0) status = 'Vencido';
+                else if (days <= 60) status = 'Crítico';
                 else if (days <= 180) status = 'A Vencer';
                 let renovacao = 'Inicial';
-                if (c.renewalNumber > 0) renovacao = `${c.renewalNumber}Âª RenovaÃ§Ã£o`;
+                if (c.renewalNumber > 0) renovacao = `${c.renewalNumber}ª Renovação`;
                 return {
                     'SEI': c.seiNumber, 'Contrato': c.contractNumber, 'Empresa': c.companyName,
-                    'Objeto': c.contractObject, 'Data InÃ­cio': c.initialProcessDate || '-',
-                    'VigÃªncia (Fim)': c.currentValidityDate, 'Status': status,
-                    'Dias Restantes': days, 'Tipo/RenovaÃ§Ã£o': renovacao, 'Valor': c.contractValue
+                    'Objeto': c.contractObject, 'Data Início': c.initialProcessDate || '-',
+                    'Vigência (Fim)': c.currentValidityDate, 'Status': status,
+                    'Dias Restantes': days, 'Tipo/Renovação': renovacao, 'Valor': c.contractValue
                 };
             });
             const ws = XLSX.utils.json_to_sheet(data);
@@ -460,7 +472,7 @@
         // ====
         document.addEventListener('DOMContentLoaded', () => {
 
-            // AUTENTICAÃ‡ÃƒO E AUTORIZAÃ‡ÃƒO
+            // AUTENTICAÇÃO E AUTORIZAÇÃO
             auth.onAuthStateChanged(async (user) => {
                 if (user) {
                     currentUserId = user.uid;
@@ -474,7 +486,7 @@
                         const authDoc = await db.collection(`${PUBLIC_COLLECTION_PATH}/authorized_users`).doc(user.uid).get();
                         isAuthorized = authDoc.exists;
                     } catch(e) {
-                        console.error('Erro ao verificar autorizaÃ§Ã£o:', e);
+                        console.error('Erro ao verificar autorização:', e);
                         isAuthorized = false;
                     }
 
@@ -485,6 +497,7 @@
 
                     document.getElementById('main-page').classList.remove('hidden');
                     document.getElementById('login-page').classList.add('hidden');
+                    document.getElementById('register-page').classList.add('hidden');
                     document.getElementById('app').classList.remove('login-background');
 
                     loadContracts();
@@ -492,6 +505,7 @@
                     loadTasks();
                 } else {
                     isAuthorized = false;
+                    allContractsData = []; allTasksData = []; lastRenderedContracts = [];
                     document.getElementById('main-page').classList.add('hidden');
                     document.getElementById('login-page').classList.remove('hidden');
                     document.getElementById('app').classList.add('login-background');
@@ -515,7 +529,7 @@
                         document.getElementById('reg-email').value,
                         document.getElementById('reg-password').value
                     );
-                    alert("Conta criada com sucesso! VocÃª pode visualizar os contratos.\nPara acesso de ediÃ§Ã£o, solicite ao administrador.");
+                    alert("Conta criada com sucesso! Você pode visualizar os contratos.\nPara acesso de edição, solicite ao administrador.");
                 } catch(err) { alert(err.message); }
             };
 
@@ -590,15 +604,15 @@
                     seen.add(n); unique.push(n);
                 });
                 const result = unique.join(';');
-                if (!result) { alert("Nenhum nÃºmero de contrato para copiar."); return; }
+                if (!result) { alert("Nenhum número de contrato para copiar."); return; }
                 try {
                     await navigator.clipboard.writeText(result);
-                    alert("NÃºmeros de contrato copiados!");
+                    alert("Números de contrato copiados!");
                 } catch(e) {
                     const ta = document.createElement('textarea');
                     ta.value = result; document.body.appendChild(ta); ta.select();
                     document.execCommand('copy'); document.body.removeChild(ta);
-                    alert("NÃºmeros de contrato copiados!");
+                    alert("Números de contrato copiados!");
                 }
             };
 
@@ -611,25 +625,25 @@
                     snap.forEach(doc => {
                         const d = { id: doc.id, ...doc.data() };
                         allContractsData.push(d);
-                        const days = Math.ceil((createLocalDate(d.currentValidityDate) - today) / 86400000);
-                        if (days >= 0) activeC++;
-                        if (days >= 0 && days <= 180) expiringC++;
+                        const days = daysUntil(d.currentValidityDate);
+                        if (days >= 0 && d.status !== 'terminated') activeC++;
+                        if (days >= 0 && days <= 180 && d.status !== 'terminated') expiringC++;
                     });
                     document.getElementById('active-contracts-count-value').textContent = activeC;
                     document.getElementById('expiring-contracts-count-value').textContent = expiringC;
                     applyFilters();
                     updateNotifications();
                 }, error => {
-                    alert("Erro ao carregar contratos. Verifique as permissÃµes Firebase: " + error.message);
+                    alert("Erro ao carregar contratos. Verifique as permissões Firebase: " + error.message);
                 });
             }
 
             function applyFilters() {
                 const today = new Date(); today.setHours(0,0,0,0);
                 let res = allContractsData.filter(c => {
-                    const days = Math.ceil((createLocalDate(c.currentValidityDate) - today) / 86400000);
-                    if (currentFilter === 'active' && days < 0) return false;
-                    if (currentFilter === 'expiring' && (days < 0 || days > 180)) return false;
+                    const days = daysUntil(c.currentValidityDate);
+                    if (currentFilter === 'active' && (!Number.isFinite(days) || days < 0)) return false;
+                    if (currentFilter === 'expiring' && (!Number.isFinite(days) || days < 0 || days > 180)) return false;
                     if (filterMonth && c.currentValidityDate) {
                         const month = c.currentValidityDate.split('-')[1];
                         if (month !== filterMonth) return false;
@@ -644,7 +658,7 @@
                             return terms.every(term => units.some(u => u.includes(term)));
                         });
                     } else {
-                        const t = terms[0];
+                        const t = terms[0] || ''; 
                         res = res.filter(c =>
                             normalizeString(c.companyName).includes(t) ||
                             normalizeString(c.seiNumber).includes(t) ||
@@ -658,7 +672,7 @@
                 renderContractsList(res);
             }
 
-            // NOTIFICAÃ‡Ã•ES
+            // NOTIFICAÇÕES
             document.getElementById('notification-btn').onclick = () => showModal('notifications-modal');
 
             function updateNotifications() {
@@ -666,14 +680,15 @@
                 const todayStr = new Date(today.getTime() - (today.getTimezoneOffset() * 60000)).toISOString().split('T')[0];
                 let alerts = [];
                 allContractsData.forEach(c => {
-                    const days = Math.ceil((createLocalDate(c.currentValidityDate) - today) / 86400000);
-                    if (days < 0) alerts.push({ type: 'danger', icon: 'exclamation-triangle', text: `Contrato da empresa <strong>${c.companyName}</strong> estÃ¡ <strong>VENCIDO</strong> hÃ¡ ${Math.abs(days)} dias!` });
-                    else if (days <= 60) alerts.push({ type: 'warning', icon: 'file-contract', text: `AtenÃ§Ã£o: Contrato da <strong>${c.companyName}</strong> vence em ${days} dias.` });
+                    const days = daysUntil(c.currentValidityDate);
+                    if (!Number.isFinite(days)) return;
+                    if (days < 0) alerts.push({ type: 'danger', icon: 'exclamation-triangle', text: `Contrato da empresa <strong>${escapeHTML(c.companyName)}</strong> está <strong>VENCIDO</strong> há ${Math.abs(days)} dias!` });
+                    else if (days <= 60) alerts.push({ type: 'warning', icon: 'file-contract', text: `Atenção: Contrato da <strong>${escapeHTML(c.companyName)}</strong> vence em ${days} dias.` });
                 });
                 allTasksData.forEach(t => {
                     if (!t.completed) {
-                        if (t.dueDate < todayStr) alerts.push({ type: 'danger', icon: 'tasks', text: `Tarefa atrasada: <strong>${t.description}</strong>` });
-                        else if (t.dueDate === todayStr) alerts.push({ type: 'warning', icon: 'clock', text: `Para hoje: <strong>${t.description}</strong>` });
+                        if (t.dueDate < todayStr) alerts.push({ type: 'danger', icon: 'tasks', text: `Tarefa atrasada: <strong>${escapeHTML(t.description)}</strong>` });
+                        else if (t.dueDate === todayStr) alerts.push({ type: 'warning', icon: 'clock', text: `Para hoje: <strong>${escapeHTML(t.description)}</strong>` });
                     }
                 });
                 const badge = document.getElementById('notification-badge');
@@ -692,7 +707,7 @@
                 }
             }
 
-            // RENDERIZAÃ‡ÃƒO DOS CARDS DE CONTRATOS (CORRIGIDO: 86400000 ms)
+            // RENDERIZAÇÃO DOS CARDS DE CONTRATOS (CORRIGIDO: 86400000 ms)
             function renderContractsList(contracts) {
                 const list = document.getElementById('contracts-list');
                 list.innerHTML = '';
@@ -710,7 +725,7 @@
                     let groupStatus = 'vigente', minDays = Infinity;
                     const today = new Date(); today.setHours(0,0,0,0);
                     group.forEach(c => {
-                        const days = Math.ceil((createLocalDate(c.currentValidityDate) - today) / 86400000);
+                        const days = daysUntil(c.currentValidityDate);
                         if (days < minDays) minDays = days;
                         if (days < 0) groupStatus = 'vencido';
                         else if (days <= 60 && groupStatus !== 'vencido') groupStatus = 'critico';
@@ -723,11 +738,11 @@
                     div.innerHTML = `
                     <div class="sei-group-header flex justify-between items-center p-3 cursor-pointer bg-white border-b hover:bg-gray-50 transition"
                     onclick="this.nextElementSibling.classList.toggle('hidden')"
-                    title="${objetoTooltip.replace(/"/g,'&quot;')}">
+                    title="${escapeHTML(objetoTooltip)}">
                     <div class="flex items-center gap-3">
                     <i class="fas fa-folder text-blue-500 text-lg"></i>
                     <div>
-                    <span class="font-bold text-gray-800 text-lg">${sei}</span>
+                    <span class="font-bold text-gray-800 text-lg">${escapeHTML(sei)}</span>
                     <span class="ml-2 text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">${group.length}</span>
                     </div>
                     </div>
@@ -740,18 +755,18 @@
                     `;
                     const container = div.querySelector('.space-y-3');
                     group.forEach(d => {
-                        const days = Math.ceil((createLocalDate(d.currentValidityDate) - today) / 86400000);
+                        const days = daysUntil(d.currentValidityDate);
                         let badgesHtml = '';
                         if (days < 0) badgesHtml += '<span class="badge-base badge-vencido ml-1">Vencido</span>';
-                        else if (days <= 60) badgesHtml += '<span class="badge-base badge-critico ml-1">CrÃ­tico</span>';
+                        else if (days <= 60) badgesHtml += '<span class="badge-base badge-critico ml-1">Crítico</span>';
                         else if (days <= 180) badgesHtml += '<span class="badge-base badge-avencer ml-1">A Vencer</span>';
                         else badgesHtml += '<span class="badge-base badge-vigente ml-1">Vigente</span>';
                         let renovacaoLabel = 'Contrato Inicial';
-                        if (d.renewalNumber > 0) renovacaoLabel = `${d.renewalNumber}Âª RenovaÃ§Ã£o`;
+                        if (d.renewalNumber > 0) renovacaoLabel = `${d.renewalNumber}ª Renovação`;
 
                         const editButtons = isAuthorized ? `
-                        <button onclick="openTaskModalWithSEI('${d.seiNumber || ''}')" class="px-3 py-1 text-xs bg-purple-50 text-purple-700 border border-purple-200 rounded hover:bg-purple-100 font-bold transition" title="Criar Tarefa"><i class="fas fa-tasks"></i> Tarefa</button>
-                        <button onclick="openAddendumModal('${d.id}')" class="px-3 py-1 text-xs bg-green-50 text-green-700 border border-green-200 rounded hover:bg-green-100 font-bold transition"><i class="fas fa-sync-alt"></i> RenovaÃ§Ã£o/Aditivo</button>
+                        <button onclick="openTaskModalWithSEI(decodeURIComponent('${encodeURIComponent(d.seiNumber || '')}'))" class="px-3 py-1 text-xs bg-purple-50 text-purple-700 border border-purple-200 rounded hover:bg-purple-100 font-bold transition" title="Criar Tarefa"><i class="fas fa-tasks"></i> Tarefa</button>
+                        <button onclick="openAddendumModal('${d.id}')" class="px-3 py-1 text-xs bg-green-50 text-green-700 border border-green-200 rounded hover:bg-green-100 font-bold transition"><i class="fas fa-sync-alt"></i> Renovação/Aditivo</button>
                         <button onclick="openEditModal('${d.id}', 'active')" class="px-3 py-1 text-xs bg-gray-100 text-gray-700 border border-gray-300 rounded hover:bg-gray-200 font-bold transition"><i class="fas fa-edit"></i> Editar</button>
                         <button onclick="openTerminateModal('${d.id}')" class="px-3 py-1 text-xs bg-red-50 text-red-700 border border-red-200 rounded hover:bg-red-100 font-bold transition" title="Encerrar"><i class="fas fa-times"></i></button>
                         ` : '';
@@ -771,16 +786,16 @@
                         </div>
                         <div class="md:hidden text-sm text-gray-500 italic mb-2">${d.contractObject || ''}</div>
                         <div class="font-bold text-gray-700 mb-2 flex items-center">
-                        <i class="fas fa-building text-gray-400 mr-2"></i> ${d.companyName}
+                        <i class="fas fa-building text-gray-400 mr-2"></i> ${escapeHTML(d.companyName)}
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600 bg-gray-50 p-2 rounded">
-                        <div><strong>VigÃªncia:</strong> ${d.currentValidityDate ? d.currentValidityDate.split('-').reverse().join('/') : '-'} <span class="${days < 0 ? 'text-red-600' : 'text-green-600'} font-bold">(${days} dias)</span></div>
+                        <div><strong>Vigência:</strong> ${d.currentValidityDate ? d.currentValidityDate.split('-').reverse().join('/') : '-'} <span class="${days < 0 ? 'text-red-600' : 'text-green-600'} font-bold">(${days} dias)</span></div>
                         <div><strong>Valor:</strong> ${formatCurrency(d.contractValue)}</div>
                         </div>
                         <div class="mt-2 text-xs text-gray-400">Unidades: ${(d.participatingUnits||[]).join(', ') || '-'}</div>
-                        ${d.observations ? `<div class="mt-1 text-xs text-gray-500 italic border-l-2 border-yellow-400 pl-2">"${d.observations}"</div>` : ''}
+                        ${d.observations ? `<div class="mt-1 text-xs text-gray-500 italic border-l-2 border-yellow-400 pl-2">"${escapeHTML(d.observations)}"</div>` : ''}
                         <div class="mt-3 flex gap-2 pt-2 border-t justify-end flex-wrap">
-                        <button onclick="openHistoryModal('${d.id}', 'active')" class="text-blue-600 text-xs font-bold hover:underline mr-auto"><i class="fas fa-history"></i> HistÃ³rico</button>
+                        <button onclick="openHistoryModal('${d.id}', 'active')" class="text-blue-600 text-xs font-bold hover:underline mr-auto"><i class="fas fa-history"></i> Histórico</button>
                         ${editButtons}
                         </div>
                         `;
@@ -809,7 +824,7 @@
                         div.className = "border border-gray-300 rounded bg-gray-50 mb-2";
                         div.innerHTML = `
                         <div class="flex justify-between p-3 cursor-pointer hover:bg-gray-200" onclick="this.nextElementSibling.classList.toggle('hidden')">
-                        <span class="font-bold text-gray-700">${sei} (${group.length})</span>
+                        <span class="font-bold text-gray-700">${escapeHTML(sei)} (${group.length})</span>
                         <i class="fas fa-chevron-down text-gray-500"></i>
                         </div>
                         <div class="hidden p-3 bg-white border-t space-y-2"></div>
@@ -823,12 +838,12 @@
                             card.className = "border p-3 rounded bg-gray-50 relative";
                             card.innerHTML = `
                             <div class="flex justify-between items-start mb-1">
-                            <div><h4 class="font-bold text-gray-800">${d.companyName}</h4><p class="text-xs text-gray-500">Encerrado: ${d.terminationDate || '-'}</p></div>
+                            <div><h4 class="font-bold text-gray-800">${escapeHTML(d.companyName)}</h4><p class="text-xs text-gray-500">Encerrado: ${d.terminationDate || '-'}</p></div>
                             <span class="text-xs px-2 py-1 rounded bg-gray-200 text-gray-700 font-bold ml-2">Encerrado</span>
                             </div>
                             <div class="text-sm text-gray-600 mb-2"><p class="text-xs italic mt-1 bg-red-50 p-1 border-l-2 border-red-300">Obs: ${d.terminationNotes || 'Sem nota'}</p></div>
                             <div class="flex justify-end gap-2 border-t pt-2 mt-2">
-                            <button onclick="openHistoryModal('${d.id}', 'terminated')" class="text-xs text-gray-500 hover:text-blue-600 underline">HistÃ³rico</button>
+                            <button onclick="openHistoryModal('${d.id}', 'terminated')" class="text-xs text-gray-500 hover:text-blue-600 underline">Histórico</button>
                             ${reativarBtn}
                             </div>
                             `;
@@ -839,7 +854,7 @@
                 }, error => { console.error("Erro Firebase contratos encerrados:", error); });
             }
 
-            // CHECKLIST DE RENOVAÃ‡ÃƒO
+            // CHECKLIST DE RENOVAÇÃO
             async function loadChecklist(contractId) {
                 const container = document.getElementById("renovacao-checklist");
                 currentChecklistContractId = contractId;
@@ -849,7 +864,7 @@
                     const contractDoc = await db.collection(`${PUBLIC_COLLECTION_PATH}/contracts`).doc(contractId).get();
                     if (currentChecklistContractId !== contractId || requestToken !== checklistLoadToken) return;
                     if (!contractDoc.exists) {
-                        container.innerHTML = '<div class="text-red-500 text-sm">Contrato nÃ£o encontrado.</div>';
+                        container.innerHTML = '<div class="text-red-500 text-sm">Contrato não encontrado.</div>';
                         return;
                     }
                     const contractData = contractDoc.data() || {};
@@ -866,7 +881,7 @@
                         if (item === "Resposta das Unidades") {
                             const unitSection = document.createElement("div");
                             unitSection.className = "mt-4 mb-4 p-3 bg-gray-50 border rounded-lg";
-                            unitSection.innerHTML = `<h5 class="text-xs font-bold text-gray-500 uppercase mb-2">Unidades que jÃ¡ responderam (${participatingUnits.length})</h5>`;
+                            unitSection.innerHTML = `<h5 class="text-xs font-bold text-gray-500 uppercase mb-2">Unidades que já responderam (${participatingUnits.length})</h5>`;
                             const unitsGrid = document.createElement("div");
                             unitsGrid.className = "flex flex-wrap gap-1";
                             participatingUnits.forEach(unit => {
@@ -880,7 +895,7 @@
                                     if (!requireAuth()) return;
                                     if (currentChecklistContractId !== contractId) return;
                                     uBtn.style.opacity = "0.5";
-                                    await saveUnitProgress(contractId, unit, !isChecked);
+                                    await saveUnitProgress(contractId, unit, !uBtn.classList.contains("selected"));
                                 };
                                 unitsGrid.appendChild(uBtn);
                             });
@@ -901,7 +916,8 @@
                                 if (event.target.tagName === "INPUT") return;
                                 if (!requireAuth()) return;
                                 if (currentChecklistContractId !== contractId) return;
-                                saveChecklistItem(contractId, itemId, !isChecked, div);
+                                checkbox.checked = !checkbox.checked;
+                                saveChecklistItem(contractId, itemId, checkbox.checked, div);
                             };
                             container.appendChild(div);
                         }
@@ -931,15 +947,17 @@
                 if (!requireAuth()) return;
                 try {
                     const ref = db.collection(`${PUBLIC_COLLECTION_PATH}/contracts/${contractId}/renovacao`).doc("progresso");
-                    const respostasUnidades = {}; respostasUnidades[unit] = isChecked;
-                    await ref.set({ respostasUnidades, updatedAt: new Date().toISOString(), updatedBy: currentUserName }, { merge: true });
+                    await ref.update({ [`respostasUnidades.${unit}`]: isChecked, updatedAt: new Date().toISOString(), updatedBy: currentUserName }).catch(async error => {
+                        if (error.code !== 'not-found') throw error;
+                        await ref.set({ respostasUnidades: { [unit]: isChecked }, updatedAt: new Date().toISOString(), updatedBy: currentUserName }, { merge: true });
+                    });
                     if (currentChecklistContractId !== contractId) return;
                     document.getElementById("renovacao-status-box").classList.remove("hidden");
                     await loadChecklist(contractId);
                 } catch(error) { console.error("Erro ao salvar unidade:", error); alert("Erro ao salvar unidade: " + error.message); }
             }
 
-            // MODAL ADITIVO / RENOVAÃ‡ÃƒO
+            // MODAL ADITIVO / RENOVAÇÃO
             window.openAddendumModal = (id) => {
                 currentChecklistContractId = null; checklistLoadToken++;
                 document.getElementById("addendum-form").reset();
@@ -951,7 +969,7 @@
                 document.getElementById("aditivo-renovacao-full").classList.add("hidden");
                 document.getElementById("renovacao-status-box").classList.add("hidden");
                 document.getElementById("renovacao-numero").value = "";
-                document.getElementById("renovacao-checklist").innerHTML = '<div class="text-gray-400 text-sm">Selecione o tipo "RenovaÃ§Ã£o" para carregar o checklist.</div>';
+                document.getElementById("renovacao-checklist").innerHTML = '<div class="text-gray-400 text-sm">Selecione o tipo "Renovação" para carregar o checklist.</div>';
                 document.getElementById("btn-save-generic").classList.remove("hidden");
                 showModal("addendum-modal");
             };
@@ -1006,7 +1024,7 @@
                 if (!requireAuth()) return;
                 const contractId = document.getElementById("addendum-contract-id").value;
                 const numero = document.getElementById("renovacao-numero").value;
-                if (!contractId || !numero) return alert("Informe o nÃºmero do processo/aditivo.");
+                if (!contractId || !numero) return alert("Informe o número do processo/aditivo.");
                 try {
                     const progDoc = await db.collection(`${PUBLIC_COLLECTION_PATH}/contracts/${contractId}/renovacao`).doc("progresso").get();
                     const progressData = progDoc.exists ? progDoc.data() : {};
@@ -1018,12 +1036,16 @@
                         if (item === "Resposta das Unidades") return pUnits.every(u => responses[u] === true);
                         return progressData[item.toLowerCase().replace(/\s+/g, "_")] === true;
                     });
-                    if (!checklistValido) return alert("AtenÃ§Ã£o: Checklist incompleto (itens ou unidades).");
-                    const meses = prompt("Informe a quantidade de meses para renovaÃ§Ã£o:");
-                    if (!meses || isNaN(meses)) return alert("Quantidade invÃ¡lida.");
+                    if (!checklistValido) return alert("Atenção: Checklist incompleto (itens ou unidades).");
+                    const meses = prompt("Informe a quantidade de meses para renovação:");
+                    if (!/^\d+$/.test(meses || '') || Number(meses) < 1 || Number(meses) > 120) return alert("Informe de 1 a 120 meses.");
                     const atual = createLocalDate(contractData.currentValidityDate);
-                    atual.setMonth(atual.getMonth() + parseInt(meses));
-                    atual.setDate(atual.getDate() - 1);
+                    if (!Number.isFinite(atual.getTime())) return alert('Vigência atual inválida.');
+                    const day = atual.getDate();
+                    atual.setDate(1);
+                    atual.setMonth(atual.getMonth() + Number(meses));
+                    const lastDay = new Date(atual.getFullYear(), atual.getMonth() + 1, 0).getDate();
+                    atual.setDate(Math.min(day, lastDay));
                     const novaData = `${atual.getFullYear()}-${String(atual.getMonth() + 1).padStart(2,'0')}-${String(atual.getDate()).padStart(2,'0')}`;
                     await db.collection(`${PUBLIC_COLLECTION_PATH}/contracts`).doc(contractId).update({
                         currentValidityDate: novaData,
@@ -1031,12 +1053,12 @@
                         updatedAt: new Date().toISOString()
                     });
                     await db.collection(`${PUBLIC_COLLECTION_PATH}/contracts/${contractId}/history`).add({
-                        date: new Date().toISOString().split("T")[0], type: "RenovaÃ§Ã£o",
-                        description: `RenovaÃ§Ã£o efetivada. Aditivo nÂº ${numero}. Nova vigÃªncia: ${novaData}. Prazo: ${meses} meses.`,
+                        date: new Date().toISOString().split("T")[0], type: "Renovação",
+                        description: `Renovação efetivada. Aditivo nº ${numero}. Nova vigência: ${novaData}. Prazo: ${meses} meses.`,
                         user: currentUserName, timestamp: firebase.firestore.FieldValue.serverTimestamp()
                     });
                     await db.collection(`${PUBLIC_COLLECTION_PATH}/contracts/${contractId}/renovacao`).doc("progresso").delete();
-                    alert("RenovaÃ§Ã£o realizada com sucesso!");
+                    alert("Renovação realizada com sucesso!");
                     closeModal("addendum-modal");
                 } catch(e) { console.error(e); alert("Erro ao renovar: " + e.message); }
             };
@@ -1057,7 +1079,7 @@
                     else if (sub === 'Supressao') {
                         const nd = document.getElementById('renewal-new-date-aditivo').value;
                         if (nd) updates.currentValidityDate = nd;
-                        desc += "SupressÃ£o/AlteraÃ§Ã£o simples.";
+                        desc += "Supressão/Alteração simples.";
                     }
                 } else {
                     const sub = document.getElementById('apostilamento-sub-type').value;
@@ -1080,7 +1102,7 @@
                 } catch(err) { console.error(err); alert("Erro ao salvar."); }
             };
 
-            // HISTÃ“RICO
+            // HISTÓRICO
             window.openHistoryModal = async (id, context) => {
                 const container = document.getElementById('history-content');
                 container.innerHTML = '<p class="text-gray-500">Carregando...</p>';
@@ -1089,7 +1111,7 @@
                 try {
                     let snap = await db.collection(`${PUBLIC_COLLECTION_PATH}/${collection}/${id}/history`).orderBy('timestamp','desc').get();
                     container.innerHTML = '';
-                    if (snap.empty) { container.innerHTML = '<p class="text-gray-500">Sem histÃ³rico.</p>'; return; }
+                    if (snap.empty) { container.innerHTML = '<p class="text-gray-500">Sem histórico.</p>'; return; }
                     snap.forEach(doc => {
                         const h = doc.data();
                         const hid = doc.id;
@@ -1101,7 +1123,7 @@
                         item.className = "border-l-4 border-blue-500 pl-4 pb-4 mb-4 relative group";
                         item.innerHTML = `
                         <div class="flex justify-between items-start">
-                        <p class="font-bold text-sm text-gray-800">${h.type || 'AÃ§Ã£o'}</p>
+                        <p class="font-bold text-sm text-gray-800">${h.type || 'Ação'}</p>
                         <div class="flex gap-2">${histEditBtns}</div>
                         </div>
                         <p class="text-[10px] text-gray-400">${h.date} | Por: ${h.user || 'Sistema'}</p>
@@ -1109,13 +1131,13 @@
                         `;
                         container.appendChild(item);
                     });
-                } catch(e) { container.innerHTML = '<p class="text-red-500">Erro ao carregar histÃ³rico.</p>'; }
+                } catch(e) { container.innerHTML = '<p class="text-red-500">Erro ao carregar histórico.</p>'; }
             };
 
             window.editHistoryItem = async (contractId, historyId, collection) => {
                 if (!requireAuth()) return;
                 const el = document.getElementById(`text-hist-${historyId}`);
-                const newText = prompt("Edite a descriÃ§Ã£o do histÃ³rico:", el ? el.innerText : '');
+                const newText = prompt("Edite a descrição do histórico:", el ? el.innerText : '');
                 if (newText !== null) {
                     await db.collection(`${PUBLIC_COLLECTION_PATH}/${collection}/${contractId}/history`).doc(historyId).update({
                         description: newText, editedBy: currentUserName, editedAt: new Date().toISOString()
@@ -1179,7 +1201,7 @@
                         batch.set(ref, h.data());
                     });
                     const finalRef = db.collection(`${PUBLIC_COLLECTION_PATH}/contracts/${id}/history`).doc();
-                    batch.set(finalRef, { date: new Date().toISOString().split('T')[0], type: 'ReativaÃ§Ã£o', description: 'Reativado.', user: currentUserName, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+                    batch.set(finalRef, { date: new Date().toISOString().split('T')[0], type: 'Reativação', description: 'Reativado.', user: currentUserName, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
                     await batch.commit();
                     await db.collection(`${PUBLIC_COLLECTION_PATH}/terminated_contracts`).doc(id).delete();
                 } catch(e) { console.error(e); alert("Erro ao reativar."); }
@@ -1293,11 +1315,11 @@
                     <div class="flex items-start gap-3 w-full">
                     ${checkboxHtml}
                     <div class="flex-1">
-                    <div class="font-bold text-gray-800 ${t.completed ? 'line-through text-gray-500' : ''}">${t.description}</div>
+                    <div class="font-bold text-gray-800 ${t.completed ? 'line-through text-gray-500' : ''}">${escapeHTML(t.description)}</div>
                     <div class="text-sm text-gray-500 mt-1 flex flex-wrap gap-2 items-center">
-                    ${t.seiNumber ? `<span class="bg-purple-50 text-purple-700 px-2 py-0.5 rounded text-xs border border-purple-200 font-medium"><i class="fas fa-folder mr-1"></i>${t.seiNumber}</span>` : ''}
+                    ${t.seiNumber ? `<span class="bg-purple-50 text-purple-700 px-2 py-0.5 rounded text-xs border border-purple-200 font-medium"><i class="fas fa-folder mr-1"></i>${escapeHTML(t.seiNumber)}</span>` : ''}
                     <span class="${isOverdue ? 'text-red-600 font-bold bg-red-50 px-2 py-0.5 rounded border border-red-200' : 'text-gray-500'} text-xs">
-                    <i class="far fa-calendar-alt mr-1"></i>Vence em: ${t.dueDate.split('-').reverse().join('/')}
+                    <i class="far fa-calendar-alt mr-1"></i>Vence em: ${escapeHTML((t.dueDate || '').split('-').reverse().join('/'))}
                     </span>
                     </div>
                     </div>
